@@ -151,7 +151,8 @@ function layout() {
     y: pad + titleH, w: tabW, h: tabH
   }));
 
-  const stage = { x: pad, y: top, w: W - pad * 2, h: H - top - pad };
+  const foot = 16;   // en rad under spelytan för röstkrediten och Lgr22-märket
+  const stage = { x: pad, y: top, w: W - pad * 2, h: H - top - pad - foot };
   const taskH = 40 * s;
   const optH = G.mode !== 'stall' ? Math.min(186 * s, Math.max(112 * s, stage.h * 0.30)) : 0;
   const hintH = G.mode !== 'stall' ? 0 : 24 * s;
@@ -309,12 +310,12 @@ function drawClock(cx, cy, r, hourA, minA, numbers, s) {
 
   // siffror
   if (numbers && r > 33) {
-    const fs = Math.max(9, Math.min(r * 0.22, (2 * Math.PI * r * 0.80) / 12 * 0.80));
+    const fs = Math.max(9, Math.min(r * 0.20, (2 * Math.PI * r * 0.80) / 12 * 0.80));   // siffrorna får inte gå in i strecken
     font(fs, 'bold');
     ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let n = 1; n <= 12; n++) {
       const a = -Math.PI / 2 + (n * Math.PI) / 6;
-      ctx.fillText(String(n), cx + Math.cos(a) * r * 0.685, cy + Math.sin(a) * r * 0.685);
+      ctx.fillText(String(n), cx + Math.cos(a) * r * 0.655, cy + Math.sin(a) * r * 0.655);
     }
   }
 

@@ -484,6 +484,9 @@ function handFromPoint(x, y) {
   const dx = x - L_.cx, dy = y - L_.cy;
   const dist = Math.hypot(dx, dy);
   if (dist > L_.r * 1.15) return null;
+  // nivå 1: minutvisaren står still på tolv, så hela urtavlan styr timvisaren
+  // (barnet kan trycka på siffran eller dra dit)
+  if (G.level < 2) return 'hour';
   if (dist < L_.r * 0.14) return null;
   const a = Math.atan2(dy, dx);
   const near = (ang) => {

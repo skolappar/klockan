@@ -662,7 +662,9 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape') G.drag = nul
 
 resize();
 newTask();
-skolNiva(1);
+/* kotten.js laddas med defer och finns inte än – rapportera första omgången och nivån när sidan har laddat */
+if (document.readyState === 'complete') skolNiva(G.level);
+else window.addEventListener('load', function () { skolStart(); skolNiva(G.level); });
 requestAnimationFrame(draw);
 
 /* ---------- testkrokar ---------- */

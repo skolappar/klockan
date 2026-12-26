@@ -484,6 +484,9 @@ function handFromPoint(x, y) {
   const dx = x - L_.cx, dy = y - L_.cy;
   const dist = Math.hypot(dx, dy);
   if (dist > L_.r * 1.15) return null;
+  // nivå 1: minutvisaren står still på tolv, så hela urtavlan styr timvisaren
+  // (barnet kan trycka på siffran eller dra dit)
+  if (G.level < 2) return 'hour';
   if (dist < L_.r * 0.14) return null;
   const a = Math.atan2(dy, dx);
   const near = (ang) => {
@@ -561,6 +564,7 @@ function onUp() {
   G.drag = null;
   if (G.solved) return;
   if (G.hour === G.task.hour && G.minute === G.task.minute) solvedNow();
+  else if (wasHour && G.hour !== G.task.hour) wrong();
   else if (G.hour === G.task.hour && G.task.minute === 30 && G.minute !== 30) {
     say('Och så den långa visaren ner till sex!');
   } else if (wasHour && G.minute !== G.task.minute) { /* låt barnet fortsätta med minutvisaren */ }
@@ -658,7 +662,9 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape') G.drag = nul
 
 resize();
 newTask();
-skolNiva(1);
+/* kotten.js laddas med defer och finns inte än – rapportera första omgången och nivån när sidan har laddat */
+if (document.readyState === 'complete') skolNiva(G.level);
+else window.addEventListener('load', function () { skolStart(); skolNiva(G.level); });
 requestAnimationFrame(draw);
 
 /* ---------- testkrokar ---------- */

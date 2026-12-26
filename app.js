@@ -561,6 +561,7 @@ function onUp() {
   G.drag = null;
   if (G.solved) return;
   if (G.hour === G.task.hour && G.minute === G.task.minute) solvedNow();
+  else if (wasHour && G.hour !== G.task.hour) wrong();
   else if (G.hour === G.task.hour && G.task.minute === 30 && G.minute !== 30) {
     say('Och så den långa visaren ner till sex!');
   } else if (wasHour && G.minute !== G.task.minute) { /* låt barnet fortsätta med minutvisaren */ }
